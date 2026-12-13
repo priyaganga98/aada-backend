@@ -1,0 +1,10 @@
+.DS_Store
+.metadata/
+.recommenders/
+.vscode/
+.idea/
+*.iml
+target/
+*.log
+.env
+EOF
