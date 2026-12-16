@@ -9,13 +9,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "sub_category")
+@Table(name = "sub_category", uniqueConstraints = @UniqueConstraint(columnNames = { "category_id","sub_category_type" }))
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -30,6 +31,6 @@ public class SubCategory {
 	@JoinColumn(name = "category_id", nullable = false)
 	private Category category;
 	
-	@Column(nullable = false, unique = true)
+	@Column(name = "sub_category_type",nullable = false)
 	private String subCategoryType;
 }
